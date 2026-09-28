@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: symo
+    runtime: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: out
+    routes:
+      - type: redirect
+        source: /
+        destination: /about/
+      - type: redirect
+        source: /products
+        destination: /business/
+      - type: redirect
+        source: /products/
+        destination: /business/
+      - type: redirect
+        source: /advertising
+        destination: /service/
+      - type: redirect
+        source: /advertising/
+        destination: /service/
+      - type: redirect
+        source: /video
+        destination: /service/
+      - type: redirect
+        source: /video/
+        destination: /service/

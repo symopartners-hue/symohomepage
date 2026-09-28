@@ -17,6 +17,9 @@
 /.next/
 /out/
 
+# render
+.render-build/
+
 # production
 /build
 
@@ -39,3 +42,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local verify screenshots
+/.verify/
