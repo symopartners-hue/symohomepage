@@ -137,6 +137,7 @@ export default function BusinessPage() {
               alt="SYMO PARTNERS 비즈니스 배너"
               width={1200}
               height={800}
+              loading="eager"
               className="mx-auto h-auto max-h-[280px] w-full object-contain md:max-h-[320px]"
               sizes="(min-width: 1024px) 560px, 100vw"
             />

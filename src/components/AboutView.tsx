@@ -132,6 +132,7 @@ function GrowingBanner() {
             alt="SYMO PARTNERS — Ideas, Technology, Real Services"
             width={1536}
             height={1024}
+            loading="eager"
             className="h-auto w-full object-cover"
           />
         </div>

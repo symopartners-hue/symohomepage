@@ -23,6 +23,7 @@ export default function CompanyHistoryPage() {
           alt="시모파트너스 컴퍼니 배너"
           width={2172}
           height={724}
+          loading="eager"
           className="h-auto w-full"
           sizes="100vw"
         />

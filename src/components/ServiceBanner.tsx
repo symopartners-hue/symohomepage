@@ -58,9 +58,10 @@ export function ServiceBanner() {
           <Image
             src="/아이콘.png"
             alt="SYMO PARTNERS outsourcing"
-            width={5712}
-            height={4404}
+            width={1600}
+            height={1233}
             unoptimized
+            loading="eager"
             className="no-drag mx-auto block h-auto max-h-[340px] w-full object-contain object-bottom md:max-h-[400px]"
             sizes="(min-width: 1024px) 600px, 100vw"
             draggable={false}
