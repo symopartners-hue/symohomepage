@@ -7,34 +7,40 @@ import { Reveal } from "@/components/Reveal";
 
 const showcases = [
   {
-    title: "플랫폼 운영",
-    body: "상담, 발송, 행정, 납부를 한 화면에서 움직입니다. 현장마다 흩어진 엑셀과 메신저를 시스템으로 모읍니다.",
-    image: "/placeholder.jpg",
+    title: "세일즈핏 · 영업 간편검사",
+    url: "https://salesfit.kr/quick-tests",
+    image: "/thumbnails/salesfit.png",
+    body: "영업 체질, 16가지 영업 성향, 계약으로 이어지는 상담 습관과 협업 리듬까지 5가지 실전 간편검사를 2~4분 만에 직접 진단하고 결과를 바로 확인합니다.",
   },
   {
-    title: "회원 관리",
-    body: "조합원과 임차인에게 필요한 안내가 제때 닿도록 CS를 운영합니다. 초기 응대와 민원 해소까지 이어집니다.",
-    image: "/placeholder.jpg",
+    title: "품이음",
+    url: "https://pumieum.com/",
+    image: "/thumbnails/pumieum.png",
+    body: "가입 전에도 1분 만에 나만의 모바일 홈페이지와 QR 디지털 명함을 완성합니다. 경력·소개·상담 요청을 링크 하나로 전하고 실시간 방문 통계와 알림을 받습니다.",
   },
   {
-    title: "자체 개발",
-    body: "두르미온과 시모PMS를 외주에 맡기지 않고 직접 만들고 고칩니다. 현장 문제가 다음 기능이 됩니다.",
-    image: "/placeholder.jpg",
+    title: "편해지니",
+    url: "https://addiselect.com/",
+    image: "/thumbnails/addiselect.png",
+    body: "기업 홈페이지·랜딩페이지부터 맞춤형 웹·앱·SI 구축, 정부지원사업 개발, 브랜드 영상과 마케팅까지 인하우스 전담팀이 기획부터 유지보수까지 원스톱으로 책임집니다.",
   },
   {
-    title: "현장 실행",
-    body: "민간임대와 지역주택조합 현장에서 시스템을 직접 돌립니다. 기획에서 끝나지 않고 운영까지 맡습니다.",
-    image: "/placeholder.jpg",
+    title: "조합원24",
+    url: "https://symopms.co.kr/",
+    image: "/thumbnails/symopms.png",
+    body: "조합원은 차수별 납입 내역·영수증·공지를 앱과 웹에서 바로 확인하고, 조합·대행사는 명부·미납·상담 이력을 한 프로그램에서 관리해 소통 단절과 민원을 줄입니다.",
   },
   {
-    title: "종합광고대행",
-    body: "전략, 브랜딩, 디지털·오프라인 광고를 한 팀에서 집행합니다. 현장 모집과 같은 일정으로 움직입니다.",
-    image: "/placeholder.jpg",
+    title: "지주택 내용증명",
+    url: "https://www.jijutaek.kr/",
+    image: "/thumbnails/jijutaek.png",
+    body: "가입비 예치일만 입력하면 주택법 기준 30일 청약철회 기한을 자동 계산하고, 철회 요청서와 탈퇴·환급 청구서 내용증명 양식을 A4 인쇄용으로 즉시 생성합니다.",
   },
   {
-    title: "CS데이터센터",
-    body: "상담, 납부, 민원 데이터를 한곳에 모아 현장을 봅니다. 응대와 해소가 기록으로 남습니다.",
-    image: "/placeholder.jpg",
+    title: "홈셈 · 부동산 계산기",
+    url: "https://homesem.kr/",
+    image: "/thumbnails/homesem.png",
+    body: "취득세·양도세·보유세·증여세부터 중개보수, 전월세 전환, 임대 수익률, DSR 대출 한도, 청약 가점까지 현행 법령 기준 부동산 계산기 11종을 바로 계산합니다.",
   },
 ] as const;
 
@@ -43,31 +49,26 @@ const history = [
     date: "2025. 08",
     title: "주식회사 시모파트너스 설립",
     desc: "IT 플랫폼과 현장 실행력을 한 회사에 모았습니다. 조합·회원 관리를 시스템으로 출발하는 선언이 시작됩니다.",
-    image: "/placeholder.jpg",
   },
   {
     date: "2026. 01",
     title: "연구개발전담부서 인정",
     desc: "두르미온과 시모PMS를 중심으로 자체 제품 연구개발을 공식화했습니다. 외주가 아니라 우리 기술로 갑니다.",
-    image: "/placeholder.jpg",
   },
   {
     date: "2026. 03",
     title: "중진공 청년사관학교 입교",
     desc: "중소벤처기업진흥공단 청년사관학교에 입교하여 성장의 속도를 올렸습니다. 검증받는 단계에 들어섰습니다.",
-    image: "/placeholder.jpg",
   },
   {
     date: "2026. 05",
     title: "두르미온 고도화 및 운영 확대",
     desc: "현장 중심 기능을 고도화하고, 다양한 파트너사와 함께 운영을 확대했습니다.",
-    image: "/placeholder.jpg",
   },
   {
     date: "2026. 07",
     title: "조합원24 서비스 정식 런칭",
     desc: "조합·회원 관리의 새로운 기준, 조합원24를 정식으로 선보였습니다.",
-    image: "/placeholder.jpg",
   },
 ];
 
@@ -170,18 +171,22 @@ export function AboutView() {
         </Reveal>
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {showcases.map((c, i) => (
-            <article
+            <a
               key={c.title}
-              className="service-rise flex h-full flex-col overflow-hidden border border-line bg-white"
+              href={c.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="service-rise group flex h-full flex-col overflow-hidden border border-line bg-white transition duration-300 hover:-translate-y-1 hover:shadow-[0_12px_28px_rgba(17,24,39,0.08)]"
               style={{ animationDelay: `${i * 80}ms` }}
             >
-              <div className="relative aspect-[16/9] overflow-hidden bg-bg-2">
+              <div className="relative aspect-[16/9] overflow-hidden border-b border-line bg-bg-2">
                 <Image
                   src={c.image}
                   alt={c.title}
                   fill
-                  sizes="(min-width: 1024px) 400px, 50vw"
-                  className="object-cover"
+                  unoptimized
+                  sizes="(min-width: 1024px) 420px, (min-width: 640px) 50vw, 100vw"
+                  className="object-cover object-top transition duration-500 group-hover:scale-[1.03]"
                 />
               </div>
               <div className="flex flex-1 flex-col p-6 md:p-7">
@@ -190,7 +195,7 @@ export function AboutView() {
                 </h3>
                 <p className="mt-3 text-[15px] leading-7 text-ivory-dim">{c.body}</p>
               </div>
-            </article>
+            </a>
           ))}
         </div>
       </section>
@@ -200,8 +205,8 @@ export function AboutView() {
           <Reveal className="h-full">
             <div className="relative aspect-[4/3] overflow-hidden lg:aspect-auto lg:h-full lg:min-h-[280px]">
               <Image
-                src="/placeholder.jpg"
-                alt="시모파트너스 사무실"
+                src="/office-system.jpg"
+                alt="시모파트너스 IT 플랫폼 기반 운영 오피스"
                 fill
                 sizes="(min-width: 1024px) 520px, 100vw"
                 className="object-cover"
@@ -288,22 +293,13 @@ export function AboutView() {
                         {i + 1}
                       </span>
                     </div>
-                    <article className="flex flex-1 flex-col overflow-hidden rounded-[12px] border border-[#e7eef8] bg-white px-4 pt-5 pb-4 text-center shadow-[0_12px_28px_rgba(59,110,255,0.08)] transition duration-300 hover:-translate-y-1">
+                    <article className="flex flex-1 flex-col overflow-hidden rounded-[12px] border border-[#e7eef8] bg-white px-4 py-5 text-center shadow-[0_12px_28px_rgba(59,110,255,0.08)] transition duration-300 hover:-translate-y-1">
                       <p className="text-[14px] font-semibold text-gold">{item.date}</p>
                       <h3 className="mt-5 min-h-[2.6em] text-[16px] font-bold leading-snug tracking-tight text-ivory">
                         {item.title}
                       </h3>
                       <span className="mx-auto mt-2 h-px w-8 bg-[#d5e0ee]" />
                       <p className="mt-2 flex-1 text-[13px] leading-6 text-stone">{item.desc}</p>
-                      <div className="relative mt-4 aspect-[16/10] overflow-hidden">
-                        <Image
-                          src={item.image}
-                          alt=""
-                          fill
-                          sizes="(min-width: 1024px) 220px, 50vw"
-                          className="object-cover"
-                        />
-                      </div>
                     </article>
                   </Reveal>
                 </li>

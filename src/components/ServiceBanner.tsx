@@ -21,12 +21,6 @@ export function ServiceBanner() {
 
           <div className="hero-in hero-d3 mt-6 flex flex-wrap items-center gap-3">
             <Link
-              href="#works"
-              className="inline-flex items-center gap-2 border border-line-strong bg-white/70 px-5 py-3 text-[14px] font-semibold text-ivory backdrop-blur-sm transition hover:border-gold hover:text-gold"
-            >
-              진행 사례 보기
-            </Link>
-            <Link
               href="/contact"
               className="btn-shine inline-flex items-center gap-2 bg-gold px-5 py-3 text-[14px] font-semibold text-white shadow-[0_12px_30px_rgba(59,110,255,0.32)] transition hover:-translate-y-0.5 hover:bg-gold-2"
             >

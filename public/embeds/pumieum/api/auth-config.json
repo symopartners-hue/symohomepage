@@ -1,0 +1,1 @@
+{"providers":[{"id":"google","enabled":true},{"id":"kakao","enabled":true},{"id":"naver","enabled":true}],"phone_verification":{"mode":"sms","required_for_signup":true,"challenge_site_key":"0x4AAAAAAFEC21GFPsSkcB6H"},"login_challenge_site_key":"0x4AAAAAAFEC21GFPsSkcB6H","login_challenge_mode":"enforce","ai_builder":{"text":true,"voice":false}}
