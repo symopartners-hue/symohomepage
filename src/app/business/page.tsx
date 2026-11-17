@@ -15,7 +15,7 @@ const cardStats: Record<
   readonly { label: string; value: string }[]
 > = {
   durmion: [
-    { label: "다운로드 수", value: "8.4만" },
+    { label: "다운로드 수", value: "84만" },
     { label: "평점", value: "4.9" },
     { label: "전년대비", value: "12%↑" },
   ],
