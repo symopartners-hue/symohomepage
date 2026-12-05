@@ -7,7 +7,7 @@ import { products } from "@/lib/data";
 export const metadata: Metadata = {
   title: "Business",
   description:
-    "두르미온, 조합원24, 편해지니, 품이음, 붕붕이 — 시모파트너스가 직접 운영하는 자체 플랫폼.",
+    "조합원24, 편해지니, 품이음, 붕붕이 — 시모파트너스가 직접 운영하는 자체 플랫폼.",
 };
 
 const cardStats: Record<

@@ -17,7 +17,7 @@ const thumbs = [
 export const metadata: Metadata = {
   title: "제품",
   description:
-    "두르미온, 조합원24, 편해지니, 품이음, 붕붕이 — 시모파트너스의 자체 제품 라인업.",
+    "조합원24, 편해지니, 품이음, 붕붕이 — 시모파트너스의 자체 제품 라인업.",
 };
 
 export default function ProductsPage() {
