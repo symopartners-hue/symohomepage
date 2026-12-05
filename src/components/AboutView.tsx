@@ -66,7 +66,7 @@ const history: readonly {
   {
     year: "2026",
     tag: "GROWTH",
-    title: "1년 만에 매출\n약 1,000,000,000원 달성!",
+    title: "1년 만에 이뤄낸\n폭발적인 성장!",
     desc: "연구개발과 인증, 서비스 런칭까지 쉬지 않고 달린 한 해였습니다.",
     points: [
       { month: "01", text: "연구개발전담부서 인정" },
@@ -383,7 +383,7 @@ export function AboutView() {
                 회사 연혁
               </h2>
               <p className="mt-3 text-[15px] leading-7 text-stone md:text-[16px]">
-                2025년 개업, 1년 만에 매출 약 1,000,000,000원. 그리고 더 기대되는 2027년.
+                2025년 개업, 쉼 없이 달려온 1년. 그리고 더 기대되는 2027년.
               </p>
             </Reveal>
             <p className="hidden text-right text-[12px] font-semibold tracking-[0.28em] text-[#b7c7de] md:block">
