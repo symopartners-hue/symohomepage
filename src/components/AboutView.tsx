@@ -135,7 +135,10 @@ const promises = [
 
 // 상단 문구는 읽기 좋은 자리에서 미리 끊어 둔 줄 단위로 둡니다.
 // 모바일은 배열 한 칸이 한 줄, md 이상은 이어 붙여 한 문단으로 흐릅니다.
-const heroLead = ["시작부터 끝까지 완벽하지 않으면,", "완료를 선언하지 않습니다."] as const;
+const heroLead = [
+  ["시작부터 끝까지 완벽하지 않으면,", "완료를 선언하지 않습니다."],
+  ["우리 가족이 존중받는 현장에서,", "가장 좋은 결과를 만듭니다."],
+] as const;
 
 const heroBody = [
   ["단 1원의 오차도 허용하지 않습니다.", "납입 한 건, 명부 한 줄, 상담 한 통까지", "끝까지 대조하고 확인합니다."],
@@ -248,9 +251,13 @@ export function AboutView() {
           <br />
           <span className="grad-text">실패하지 않습니다.</span>
         </h1>
-        <p className="hero-in hero-d1 mt-6 text-[clamp(16px,4.6vw,20px)] font-semibold leading-8 text-ivory">
-          <NoWrapLines lines={heroLead} />
-        </p>
+        <div className="hero-in hero-d1 mt-6 space-y-2 text-[clamp(15px,4.6vw,20px)] font-semibold leading-8 text-ivory">
+          {heroLead.map((lines) => (
+            <p key={lines[0]}>
+              <NoWrapLines lines={lines} />
+            </p>
+          ))}
+        </div>
         <div className="hero-in hero-d2 mx-auto mt-4 max-w-2xl space-y-2 text-[clamp(12.5px,3.9vw,15px)] leading-7 text-stone">
           {heroBody.map((lines) => (
             <p key={lines[0]}>
