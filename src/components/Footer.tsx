@@ -6,6 +6,14 @@ import { LegalDialog } from "@/components/LegalDialog";
 import { Logo } from "./Logo";
 import { company } from "@/lib/data";
 
+/** 하단 사업자 정보. 항목 단위로 줄이 나뉘어 번호나 낱말 중간에서 끊기지 않습니다. */
+const bizInfo = [
+  { label: "상호명", value: company.name },
+  { label: "대표", value: company.ceo },
+  { label: "사업자등록번호", value: company.bizNo },
+  { label: "통신판매신고번호", value: company.mailOrder },
+] as const;
+
 export function Footer() {
   const pathname = usePathname();
   const [legal, setLegal] = useState<"privacy" | "terms" | null>(null);
@@ -38,10 +46,14 @@ export function Footer() {
           </div>
         </div>
         <div className="mt-6 flex flex-col gap-3 text-[13px] leading-6 text-stone lg:flex-row lg:items-end lg:justify-between">
-          <p className="min-w-0">
-            상호명: {company.name} · 대표: {company.ceo} · 사업자등록번호: {company.bizNo} · 통신판매신고번호:{" "}
-            {company.mailOrder}
-          </p>
+          {/* 폰은 항목마다 한 줄, sm 이상은 · 로 잇습니다. 줄 첫 항목의 · 는 밖으로 밀려 가려집니다. */}
+          <ul className="flex min-w-0 flex-col overflow-hidden sm:flex-row sm:flex-wrap sm:gap-x-5">
+            {bizInfo.map(({ label, value }) => (
+              <li key={label} className="relative break-keep before:absolute before:-left-3 before:content-['·']">
+                {label}: {value}
+              </li>
+            ))}
+          </ul>
           <div className="flex flex-wrap gap-x-5 gap-y-1">
             <button type="button" onClick={() => setLegal("privacy")} className="cursor-pointer hover:text-ivory">
               개인정보처리방침
