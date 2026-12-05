@@ -921,6 +921,24 @@ h3,
   animation: cta-wave 26s linear infinite;
 }
 
+/* 뉴스룸 보도자료 그림 칸: 별빛 배경 위에 로고 판 */
+.news-badge {
+  background:
+    radial-gradient(ellipse 70% 60% at 12% 8%, rgba(56, 189, 248, 0.55), transparent 62%),
+    radial-gradient(ellipse 65% 70% at 92% 96%, rgba(59, 110, 255, 0.7), transparent 62%),
+    radial-gradient(ellipse 45% 45% at 88% 6%, rgba(129, 140, 248, 0.45), transparent 70%),
+    linear-gradient(135deg, #0b1440 0%, #07091a 55%, #0f1d55 100%);
+}
+
+.news-badge-plate {
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.7),
+    0 12px 30px rgba(7, 9, 26, 0.45),
+    0 0 38px rgba(59, 110, 255, 0.6);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-in,
   .float-card,

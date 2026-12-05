@@ -147,9 +147,9 @@ export const milestones = [
   },
   {
     date: "2026.03",
-    title: "중진공 청년사관학교 입교",
+    title: "중진공 청년창업사관학교 입교",
     label: "KOSME",
-    desc: "중소벤처기업진흥공단 청년사관학교에 입교하며 성장의 속도를 올렸습니다. 검증받는 단계에 들어섰습니다.",
+    desc: "중소벤처기업진흥공단 청년창업사관학교에 입교하며 성장의 속도를 올렸습니다. 검증받는 단계에 들어섰습니다.",
   },
   {
     date: "2026.08",
@@ -261,8 +261,6 @@ export const workplaces = [
   { src: "/placeholder.jpg", t: "영상 스튜디오", d: "기획부터 편집까지 한 팀에서" },
 ] as const;
 
-export const naverBlog = "https://section.blog.naver.com/" as const;
-
 export const news = [
   {
     slug: "venture-certified",
@@ -273,8 +271,7 @@ export const news = [
     title: "벤처기업 인증",
     excerpt:
       "기술성과 성장성을 인정받았습니다. 이제 시작일 뿐입니다.\n자체 플랫폼과 현장 운영 역량을 바탕으로 심사를 통과했습니다.\n앞으로의 제품 고도화와 확장에 속도를 더하겠습니다.",
-    image: "/placeholder.jpg",
-    href: naverBlog,
+    image: "/newsroom/venture.png",
   },
   {
     slug: "platform-field",
@@ -286,7 +283,6 @@ export const news = [
     excerpt:
       "상담, 발송, 행정, 납부가 흩어지면 현장은 느려집니다. 두르미온과 시모PMS로 같은 데이터를 보게 하는 이야기를 적습니다.",
     image: "/placeholder.jpg",
-    href: naverBlog,
   },
   {
     slug: "how-we-work",
@@ -297,7 +293,6 @@ export const news = [
     title: "시모가 일하는 방식",
     excerpt: "리더십, 목표, 도전, 열정, 협업, 신뢰. 우리 이것만 지키면서 일해요.",
     image: "/leadership.jpg",
-    href: naverBlog,
   },
   {
     slug: "kosme-youth",
@@ -305,11 +300,21 @@ export const news = [
     year: "2026",
     kind: "press",
     category: "성장",
-    title: "중진공 청년사관학교 입교",
+    title: "중진공 청년창업사관학교 입교",
     excerpt:
-      "중소벤처기업진흥공단 청년사관학교에 입교하며 성장의 속도를 올렸습니다.\n사업화와 조직 운영에 대한 체계적인 지원을 받게 되었습니다.\n시모의 다음 단계를 더 단단하게 준비하겠습니다.",
-    image: "/placeholder.jpg",
-    href: naverBlog,
+      "중소벤처기업진흥공단 청년창업사관학교에 입교하며 성장의 속도를 올렸습니다.\n사업화와 조직 운영에 대한 체계적인 지원을 받게 되었습니다.\n시모의 다음 단계를 더 단단하게 준비하겠습니다.",
+    image: "/newsroom/kosme.png",
+  },
+  {
+    slug: "patents-trademarks",
+    date: "2026.02",
+    year: "2026",
+    kind: "press",
+    category: "연구",
+    title: "특허 및 상표권 다수 출원",
+    excerpt:
+      "자체 플랫폼과 서비스에 대한 특허와 상표권을 다수 출원했습니다.\n현장에서 다듬은 기술과 브랜드를 권리로 지켜 나가기 위한 첫걸음입니다.\n앞으로도 시모만의 기술 자산을 꾸준히 쌓아 가겠습니다.",
+    image: "/newsroom/patent.svg",
   },
   {
     slug: "rnd-center",
@@ -320,8 +325,7 @@ export const news = [
     title: "연구개발전담부서 인정",
     excerpt:
       "두르미온과 시모PMS를 중심으로 자체 제품 연구개발을 공식화했습니다.\n현장 문제를 기술로 푸는 조직으로서 연구 체계를 갖췄습니다.\n앞으로도 제품 고도화에 집중하겠습니다.",
-    image: "/placeholder.jpg",
-    href: naverBlog,
+    image: "/newsroom/koita.png",
   },
   {
     slug: "founded-2025",
@@ -332,7 +336,6 @@ export const news = [
     title: "주식회사 시모파트너스 설립",
     excerpt:
       "IT 플랫폼과 현장 실행력을 한 회사에 모았습니다.\n조합·회원 관리를 시스템으로 풀겠다는 선언이 시작입니다.\n시모파트너스의 첫걸음을 기록합니다.",
-    image: "/placeholder.jpg",
-    href: naverBlog,
+    image: "/logo.png",
   },
 ] as const;

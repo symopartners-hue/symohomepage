@@ -82,13 +82,6 @@ export function ContactForm() {
               1688-6077
             </a>
           </p>
-          <p className="text-[15px] text-ivory">
-            <span className="text-stone">개발자 직통</span>
-            <span className="mx-2 text-line-strong">·</span>
-            <a href="tel:010-3212-0822" className="font-bold text-gold">
-              010-3212-0822
-            </a>
-          </p>
         </div>
         <p className="mt-5 max-w-sm text-[13px] leading-6 text-stone">
           홈페이지 보고 연락주셨다고 하면

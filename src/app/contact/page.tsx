@@ -215,8 +215,8 @@ const chips: { label: string; icon: ReactNode }[] = [
 const contacts = [
   {
     icon: <IconPhone />,
-    title: "1688-6077(직통)  /  010-3212-0822(개발)",
-    href: "tel:1688-6077",
+    title: company.phone,
+    href: `tel:${company.phone}`,
     sub: "언제나 친절하게!",
   },
   {

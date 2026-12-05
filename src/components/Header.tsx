@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { IconArrowUpRight } from "./Icons";
 import { Logo } from "./Logo";
 import { nav } from "@/lib/data";
 
@@ -63,15 +62,6 @@ export function Header() {
         </nav>
 
         <div className="relative z-10 -mb-px ml-auto flex h-[calc(100%+1px)] items-center">
-          <a
-            href="https://www.jobkorea.co.kr/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`hidden gap-1 lg:inline-flex ${navFont} ${navClass(false)}`}
-          >
-            Career
-            <IconArrowUpRight className="h-[18px] w-[18px]" />
-          </a>
           <button
             type="button"
             className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 lg:hidden"
@@ -104,17 +94,6 @@ export function Header() {
                 </Link>
               </div>
             ))}
-            <div className="border-b border-line py-4">
-              <a
-                href="https://www.jobkorea.co.kr/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 font-[family-name:var(--font-geist-sans)] text-[28px] font-medium tracking-tight text-ivory"
-              >
-                Career
-                <IconArrowUpRight className="h-6 w-6" />
-              </a>
-            </div>
           </div>
         </div>
       )}

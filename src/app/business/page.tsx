@@ -14,16 +14,6 @@ const cardStats: Record<
   string,
   readonly { label: string; value: string }[]
 > = {
-  durmion: [
-    { label: "다운로드 수", value: "84만" },
-    { label: "평점", value: "4.9" },
-    { label: "전년대비", value: "12%↑" },
-  ],
-  johabwon24: [
-    { label: "다운로드 수", value: "6.1만" },
-    { label: "평점", value: "4.8" },
-    { label: "전년대비", value: "9%↑" },
-  ],
   pyeonhaejini: [
     { label: "상담 응답", value: "10분" },
     { label: "전담 매니저", value: "1:1" },
@@ -32,7 +22,6 @@ const cardStats: Record<
   pumieum: [
     { label: "제작 시간", value: "1분" },
     { label: "시작 비용", value: "0원" },
-    { label: "평점", value: "4.8" },
   ],
   boongboong: [
     { label: "제공 계산기", value: "7종" },
@@ -40,6 +29,9 @@ const cardStats: Record<
     { label: "이용 요금", value: "무료" },
   ],
 };
+
+/** 카드 아래쪽 수치 줄이 들어갈 자리 (수치가 있는 카드만) */
+const STATS_SPACE = "pb-24 sm:pb-28 lg:pb-32";
 
 export default function BusinessPage() {
   return (
@@ -83,6 +75,7 @@ export default function BusinessPage() {
           <div className="flex flex-col gap-14">
             {products.map((p, i) => {
               const stats = cardStats[p.slug] ?? [];
+              const hasStats = stats.length > 0;
               const textRight = i % 2 === 0;
               return (
                 <article
@@ -102,9 +95,9 @@ export default function BusinessPage() {
                     className={textRight ? "lg:order-1" : "lg:order-2"}
                   />
                   <div
-                    className={`relative flex flex-col justify-center p-5 pb-24 sm:p-6 sm:pb-28 lg:p-10 lg:pb-32 ${
-                      textRight ? "lg:order-2" : "lg:order-1"
-                    }`}
+                    className={`relative flex flex-col justify-center p-5 sm:p-6 lg:p-10 ${
+                      hasStats ? STATS_SPACE : ""
+                    } ${textRight ? "lg:order-2" : "lg:order-1"}`}
                   >
                     <div>
                       <div className="flex items-center gap-2">
@@ -129,16 +122,21 @@ export default function BusinessPage() {
                       </p>
                       <p className="mt-2 text-[16px] leading-8 text-[#c5d0e6]">{p.summary}</p>
                     </div>
-                    <dl className="absolute inset-x-4 bottom-4 grid grid-cols-3 gap-1 text-center sm:inset-x-6 sm:bottom-6 lg:inset-x-10 lg:bottom-8">
-                      {stats.map((stat) => (
-                        <div key={stat.label}>
-                          <dt className="text-[11px] text-white/45 sm:text-[13px]">{stat.label}</dt>
-                          <dd className="mt-1 text-[16px] font-bold tracking-tight text-white sm:text-[22px]">
-                            {stat.value}
-                          </dd>
-                        </div>
-                      ))}
-                    </dl>
+                    {hasStats && (
+                      <dl
+                        className="absolute inset-x-4 bottom-4 grid gap-1 text-center sm:inset-x-6 sm:bottom-6 lg:inset-x-10 lg:bottom-8"
+                        style={{ gridTemplateColumns: `repeat(${stats.length}, minmax(0, 1fr))` }}
+                      >
+                        {stats.map((stat) => (
+                          <div key={stat.label}>
+                            <dt className="text-[11px] text-white/45 sm:text-[13px]">{stat.label}</dt>
+                            <dd className="mt-1 text-[16px] font-bold tracking-tight text-white sm:text-[22px]">
+                              {stat.value}
+                            </dd>
+                          </div>
+                        ))}
+                      </dl>
+                    )}
                   </div>
                 </article>
               );

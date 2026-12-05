@@ -14,7 +14,7 @@ const milestoneIcons = [IconCalendar, IconFlask, IconSchool, IconShield];
 export const metadata: Metadata = {
   title: "성장 · 인증",
   description:
-    "2025년 설립부터 연구개발전담부서, 중진공 청년사관학교, 벤처기업 인증까지. 시모파트너스의 성장 여정.",
+    "2025년 설립부터 연구개발전담부서, 중진공 청년창업사관학교, 벤처기업 인증까지. 시모파트너스의 성장 여정.",
 };
 
 export default function GrowthPage() {
@@ -35,7 +35,7 @@ export default function GrowthPage() {
           </h1>
           <p className="mt-8 max-w-xl text-[16px] leading-8 text-ivory-dim">
             2025년 8월에 법인을 세웠습니다. 그 다음 해, 연구개발전담부서와
-            청년사관학교, 벤처기업 인증이 연달아 따라왔습니다.
+            청년창업사관학교, 벤처기업 인증이 연달아 따라왔습니다.
             자랑이 아니라 속도의 기록입니다.
           </p>
         </div>
@@ -155,7 +155,7 @@ export default function GrowthPage() {
               </span>
             </p>
             <p className="mt-10 max-w-lg text-[15px] leading-8 text-stone">
-              설립, 연구개발, 청년사관학교, 벤처 인증.
+              설립, 연구개발, 청년창업사관학교, 벤처 인증.
               이 네 칸은 도착이 아니라 출발 신호입니다.
               시모파트너스는 꾸준히, 더 멀리 갑니다.
             </p>

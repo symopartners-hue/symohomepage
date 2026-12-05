@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useLayoutEffect, useRef } from "react";
+import { Fragment, useLayoutEffect, useRef } from "react";
 import { ContactCta } from "@/components/ContactCta";
 import { Reveal } from "@/components/Reveal";
 
@@ -31,10 +31,10 @@ const showcases = [
     body: "조합원은 차수별 납입 내역·영수증·공지를 앱과 웹에서 바로 확인하고, 조합·대행사는 명부·미납·상담 이력을 한 프로그램에서 관리해 소통 단절과 민원을 줄입니다.",
   },
   {
-    title: "라플러스골프앤드호텔",
+    title: "호텔 예약관리 시스템",
     url: "https://raplus.co.kr/",
     image: "/thumbnails/raplus.png",
-    body: "평창 대관령의 라플러스골프앤드호텔 예약 홈페이지입니다. 객실 안내와 실시간 예약, 편의시설과 오시는 길까지 한 화면에서 확인하고 숙박을 접수합니다.",
+    body: "소형부터 중형, 대형 호텔까지 규모에 맞춰 쓰는 예약관리 시스템입니다. 실시간 객실 예약에 ERP 운영 관리까지 담았고, 원하시면 PG 결제도 연동합니다. 현재 실제 구축하여 다수 현장에서 운영 중입니다.",
   },
   {
     title: "홈셈 · 부동산 계산기",
@@ -44,33 +44,117 @@ const showcases = [
   },
 ] as const;
 
-const history = [
+type HistoryTone = "past" | "peak" | "next";
+
+const history: readonly {
+  year: string;
+  tag: string;
+  title: string;
+  desc: string;
+  points: readonly { month: string; text: string }[];
+  note?: string;
+  tone: HistoryTone;
+}[] = [
   {
-    date: "2025. 08",
-    title: "주식회사 시모파트너스 설립",
-    desc: "IT 플랫폼과 현장 실행력을 한 회사에 모았습니다. 조합·회원 관리를 시스템으로 출발하는 선언이 시작됩니다.",
+    year: "2025",
+    tag: "START",
+    title: "시모파트너스 개업",
+    desc: "IT 플랫폼과 현장 실행력을 한 회사에 모았습니다. 조합·회원 관리를 시스템으로 풀겠다는 선언이 시작됩니다.",
+    points: [{ month: "08", text: "주식회사 시모파트너스 설립" }],
+    tone: "past",
   },
   {
-    date: "2026. 01",
-    title: "연구개발전담부서 인정",
-    desc: "두르미온과 시모PMS를 중심으로 자체 제품 연구개발을 공식화했습니다. 외주가 아니라 우리 기술로 갑니다.",
+    year: "2026",
+    tag: "GROWTH",
+    title: "1년 만에 매출\n약 1,000,000,000원 달성!",
+    desc: "연구개발과 인증, 서비스 런칭까지 쉬지 않고 달린 한 해였습니다.",
+    points: [
+      { month: "01", text: "연구개발전담부서 인정" },
+      { month: "02", text: "특허 및 상표권 다수 출원" },
+      { month: "03", text: "중진공 청년창업사관학교 입교" },
+      { month: "05", text: "두르미온 고도화 및 운영 확대" },
+      { month: "07", text: "조합원24 서비스 정식 런칭" },
+      { month: "08", text: "벤처기업 인증" },
+      { month: "10", text: "조합원24 고도화 작업 완료" },
+      { month: "11", text: "조합원24 애플리케이션 구글 플레이스토어 출시" },
+      { month: "12", text: "중진공 청년창업사관학교 우수한 성적으로 수료" },
+    ],
+    tone: "peak",
   },
   {
-    date: "2026. 03",
-    title: "중진공 청년사관학교 입교",
-    desc: "중소벤처기업진흥공단 청년사관학교에 입교하여 성장의 속도를 올렸습니다. 검증받는 단계에 들어섰습니다.",
-  },
-  {
-    date: "2026. 05",
-    title: "두르미온 고도화 및 운영 확대",
-    desc: "현장 중심 기능을 고도화하고, 다양한 파트너사와 함께 운영을 확대했습니다.",
-  },
-  {
-    date: "2026. 07",
-    title: "조합원24 서비스 정식 런칭",
-    desc: "조합·회원 관리의 새로운 기준, 조합원24를 정식으로 선보였습니다.",
+    year: "2027",
+    tag: "NEXT",
+    title: "내년이 더 기대되는 회사",
+    desc: "2026년이 증명의 해였다면, 2027년은 도약의 해입니다. 쌓아 온 기술과 현장 경험으로 더 큰 무대를 준비하고 있습니다.",
+    points: [],
+    note: "TO BE CONTINUED →",
+    tone: "next",
   },
 ];
+
+/** 연혁 칸 모양: 지난 해 / 가장 빛난 해 / 다가올 해 */
+const historyTone: Record<
+  HistoryTone,
+  { card: string; tag: string; year: string; title: string; text: string; line: string; sweep: boolean }
+> = {
+  past: {
+    card: "border-[#e7eef8] bg-white shadow-[0_12px_28px_rgba(59,110,255,0.08)]",
+    tag: "bg-bg-3 text-gold",
+    year: "text-gold",
+    title: "text-ivory",
+    text: "text-stone",
+    line: "border-[#e7eef8]",
+    sweep: false,
+  },
+  peak: {
+    card: "border-transparent bg-[linear-gradient(140deg,#1d4ed8_0%,#3b6eff_55%,#38bdf8_100%)] shadow-[0_22px_48px_rgba(37,99,235,0.35)]",
+    tag: "bg-white/20 text-white",
+    year: "text-white",
+    title: "text-white",
+    text: "text-white/85",
+    line: "border-white/25",
+    sweep: true,
+  },
+  next: {
+    card: "border-dashed border-[#9eb6ff] bg-white/70",
+    tag: "bg-gold text-white",
+    year: "grad-text",
+    title: "text-ivory",
+    text: "text-stone",
+    line: "border-[#d7e4f8]",
+    sweep: false,
+  },
+};
+
+/** "우리는 실패하지 않습니다" 아래 세 가지 약속 */
+const promises = [
+  { en: "ZERO ERROR", ko: "한 치의 오차도 허용하지 않습니다" },
+  { en: "END TO END", ko: "완벽할 때만 완료를 선언합니다" },
+  { en: "FIELD FIXER", ko: "조합 현장의 해결사" },
+] as const;
+
+// 상단 문구는 읽기 좋은 자리에서 미리 끊어 둔 줄 단위로 둡니다.
+// 모바일은 배열 한 칸이 한 줄, md 이상은 이어 붙여 한 문단으로 흐릅니다.
+const heroLead = ["시작부터 끝까지 완벽하지 않으면,", "완료를 선언하지 않습니다."] as const;
+
+const heroBody = [
+  ["단 1원의 오차도 허용하지 않습니다.", "납입 한 건, 명부 한 줄, 상담 한 통까지", "끝까지 대조하고 확인합니다."],
+  [
+    "복잡한 이해관계가 얽힌 조합 현장에서",
+    "문제가 생기면 가장 먼저 도착하고,",
+    "해결될 때까지 떠나지 않습니다.",
+    "시모파트너스는 조합 현장의 해결사입니다.",
+  ],
+] as const;
+
+/** 줄마다 저절로 접히지 않게 묶고, 줄 사이에만 띄어쓰기를 둬 넓은 화면에선 줄 경계에서만 넘어갑니다. */
+function NoWrapLines({ lines }: { lines: readonly string[] }) {
+  return lines.map((line) => (
+    <Fragment key={line}>
+      <span className="block whitespace-nowrap md:inline">{line}</span>{" "}
+    </Fragment>
+  ));
+}
 
 const BANNER_STICKY_TOP = 96;
 const BANNER_START = 860;
@@ -147,14 +231,43 @@ export function AboutView() {
   return (
     <div className="bg-white">
       <section className="mx-auto max-w-[1100px] px-5 pt-32 pb-10 text-center md:px-8 md:pt-40">
-        <p className="hero-in text-[15px] font-semibold text-gold">
-          브랜드를 단단하게, 현장을 가볍게
-        </p>
-        <h1 className="hero-in hero-d1 mt-5 font-serif text-[32px] leading-[1.25] text-ivory sm:text-[40px] md:text-[64px]">
-          조합·회원 관리의
+        <div className="hero-in whitespace-nowrap">
+          <p className="text-[clamp(16px,5vw,32px)] font-bold tracking-[0.12em] text-ivory">
+            SYMO = <span className="text-gold">SY</span>NERGY <span className="text-gold">MO</span>MENT
+          </p>
+          <p className="mt-1 text-[clamp(14px,4vw,20px)] font-semibold text-ivory-dim">시너지 모먼트</p>
+          <p className="mt-4 text-[clamp(15px,4.2vw,22px)] font-semibold italic text-ivory-dim">
+            The moment synergy happens.
+          </p>
+          <p className="mt-1 text-[clamp(13px,3.7vw,18px)] text-stone">
+            사람·기술·현장이 만나 시너지가 터지는 순간
+          </p>
+        </div>
+        <h1 className="hero-in mt-10 font-serif text-[clamp(30px,10.5vw,52px)] leading-[1.2] tracking-tight whitespace-nowrap text-ivory md:text-[72px]">
+          우리는!
           <br />
-          새로운 기준을 만듭니다
+          <span className="grad-text">실패하지 않습니다.</span>
         </h1>
+        <p className="hero-in hero-d1 mt-6 text-[clamp(16px,4.6vw,20px)] font-semibold leading-8 text-ivory">
+          <NoWrapLines lines={heroLead} />
+        </p>
+        <div className="hero-in hero-d2 mx-auto mt-4 max-w-2xl space-y-2 text-[clamp(12.5px,3.9vw,15px)] leading-7 text-stone">
+          {heroBody.map((lines) => (
+            <p key={lines[0]}>
+              <NoWrapLines lines={lines} />
+            </p>
+          ))}
+        </div>
+        <dl className="hero-in hero-d3 mx-auto mt-10 grid max-w-3xl grid-cols-1 gap-y-5 border-t border-line pt-6 md:grid-cols-3 md:gap-y-0">
+          {promises.map((p) => (
+            <div key={p.en} className="px-2">
+              <dt className="text-[11px] font-bold tracking-[0.18em] text-gold">{p.en}</dt>
+              <dd className="mt-1.5 text-[15px] font-semibold leading-6 whitespace-nowrap text-ivory md:text-[14px] lg:text-[15px]">
+                {p.ko}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
       <GrowingBanner />
@@ -198,12 +311,17 @@ export function AboutView() {
             </a>
           ))}
         </div>
+        <Reveal>
+          <p className="mt-12 text-center text-[18px] font-semibold tracking-tight text-ivory-dim md:mt-14 md:text-[22px]">
+            그 외 <span className="text-gold">20여 개</span> 콘텐츠 운영 중
+          </p>
+        </Reveal>
       </section>
 
       <section>
         <div className="mx-auto grid max-w-[1320px] items-stretch gap-10 px-5 py-20 md:px-8 md:py-28 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
           <Reveal className="h-full">
-            <div className="relative aspect-[4/3] overflow-hidden lg:aspect-auto lg:h-full lg:min-h-[280px]">
+            <div className="relative aspect-[4/3] overflow-hidden lg:aspect-auto lg:h-full lg:min-h-[400px]">
               <Image
                 src="/office-system.jpg"
                 alt="시모파트너스 IT 플랫폼 기반 운영 오피스"
@@ -213,24 +331,13 @@ export function AboutView() {
               />
             </div>
           </Reveal>
-          <Reveal delay={1} className="flex h-full flex-col justify-between">
-            <h2 className="font-serif text-[34px] leading-tight text-ivory md:text-[44px]">
-              일을 대행하지 않습니다.
+          <Reveal delay={1} className="flex h-full flex-col justify-center">
+            <p className="text-[15px] font-semibold text-gold">브랜드를 단단하게, 현장을 가볍게</p>
+            <h2 className="mt-4 font-serif text-[34px] leading-[1.25] text-ivory md:text-[52px]">
+              조합·회원 관리의
               <br />
-              시스템으로 운영합니다.
+              새로운 기준을 만듭니다
             </h2>
-            <div className="mt-6 space-y-5">
-              <p className="text-[18px] leading-9 text-ivory-dim md:text-[20px] md:leading-10">
-                ㈜시모파트너스는 조합 및 회원 관리가 필요한 시행사·대행사를 위한 통합 솔루션 기업입니다.
-                <br />
-                자체 개발한 IT 플랫폼을 심장으로 두고, CS 회원관리 용역으로 각 현장에 생기를 불어넣습니다.
-              </p>
-              <p className="text-[18px] leading-9 text-ivory-dim md:text-[20px] md:leading-10">
-                복잡한 회원 구조와 이해관계 속에서도 두르미온을 비롯한 자체 플랫폼으로 운영을 안정화합니다.
-                <br />
-                초기 응대율, 민원 해소, 납입률, 클라이언트의 고민을 숫자로 바꿉니다.
-              </p>
-            </div>
           </Reveal>
         </div>
       </section>
@@ -270,7 +377,7 @@ export function AboutView() {
                 회사 연혁
               </h2>
               <p className="mt-3 text-[15px] leading-7 text-stone md:text-[16px]">
-                2025년 8월 설립 이후, 시모파트너스가 지나온 이정표입니다.
+                2025년 개업, 1년 만에 매출 약 1,000,000,000원. 그리고 더 기대되는 2027년.
               </p>
             </Reveal>
             <p className="hidden text-right text-[12px] font-semibold tracking-[0.28em] text-[#b7c7de] md:block">
@@ -282,28 +389,57 @@ export function AboutView() {
           <div className="relative mt-14">
             <span
               aria-hidden
-              className="absolute top-5 right-[10%] left-[10%] hidden h-px bg-[#c9daf6] lg:block"
+              className="absolute top-5 right-[16.6%] left-[16.6%] hidden h-px bg-[linear-gradient(90deg,#c9daf6,#3b6eff_55%,#9eb6ff)] lg:block"
             />
-            <ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-5">
-              {history.map((item, i) => (
-                <li key={item.date} className="flex flex-col">
-                  <Reveal delay={Math.min(i, 4) as 0 | 1 | 2 | 3 | 4} className="flex h-full flex-col">
-                    <div className="relative z-10 mb-4 flex justify-center">
-                      <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#d7e4f8] bg-white text-[15px] font-bold text-gold shadow-[0_6px_16px_rgba(59,110,255,0.12)]">
-                        {i + 1}
-                      </span>
-                    </div>
-                    <article className="flex flex-1 flex-col overflow-hidden rounded-[12px] border border-[#e7eef8] bg-white px-4 py-5 text-center shadow-[0_12px_28px_rgba(59,110,255,0.08)] transition duration-300 hover:-translate-y-1">
-                      <p className="text-[14px] font-semibold text-gold">{item.date}</p>
-                      <h3 className="mt-5 min-h-[2.6em] text-[16px] font-bold leading-snug tracking-tight text-ivory">
-                        {item.title}
-                      </h3>
-                      <span className="mx-auto mt-2 h-px w-8 bg-[#d5e0ee]" />
-                      <p className="mt-2 flex-1 text-[13px] leading-6 text-stone">{item.desc}</p>
-                    </article>
-                  </Reveal>
-                </li>
-              ))}
+            <ol className="grid gap-5 lg:grid-cols-3">
+              {history.map((item, i) => {
+                const s = historyTone[item.tone];
+                return (
+                  <li key={item.year} className="flex flex-col">
+                    <Reveal delay={Math.min(i, 4) as 0 | 1 | 2 | 3 | 4} className="flex h-full flex-col">
+                      <div className="relative z-10 mb-4 flex justify-center">
+                        <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#d7e4f8] bg-white text-[15px] font-bold text-gold shadow-[0_6px_16px_rgba(59,110,255,0.12)]">
+                          {i + 1}
+                        </span>
+                      </div>
+                      <article
+                        className={`relative flex flex-1 flex-col overflow-hidden rounded-[16px] border px-6 py-7 transition duration-300 hover:-translate-y-1 md:px-8 md:py-8 ${s.card}`}
+                      >
+                        {s.sweep && <div className="light-sweep" aria-hidden />}
+                        <span
+                          className={`relative self-start rounded-full px-2.5 py-1 text-[11px] font-bold tracking-[0.18em] ${s.tag}`}
+                        >
+                          {item.tag}
+                        </span>
+                        <p className={`relative mt-4 text-[44px] font-bold leading-none tracking-tight md:text-[52px] ${s.year}`}>
+                          {item.year}
+                        </p>
+                        <h3
+                          className={`relative mt-4 whitespace-pre-line break-keep text-[20px] font-bold leading-snug tracking-tight md:text-[22px] ${s.title}`}
+                        >
+                          {item.title}
+                        </h3>
+                        <p className={`relative mt-2 break-keep text-[14px] leading-7 ${s.text}`}>{item.desc}</p>
+                        {item.points.length > 0 && (
+                          <ul className={`relative mt-5 space-y-2 border-t pt-5 ${s.line}`}>
+                            {item.points.map((pt) => (
+                              <li key={pt.text} className={`flex gap-3 text-[14px] leading-6 ${s.text}`}>
+                                <span className="w-9 shrink-0 font-semibold">{pt.month}월</span>
+                                <span>{pt.text}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                        {item.note && (
+                          <p className="relative mt-auto pt-8 text-[13px] font-bold tracking-[0.2em] text-gold">
+                            {item.note}
+                          </p>
+                        )}
+                      </article>
+                    </Reveal>
+                  </li>
+                );
+              })}
             </ol>
           </div>
 

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { IconArrowUpRight, IconChevron, IconSearch } from "@/components/Icons";
+import { IconChevron, IconSearch } from "@/components/Icons";
 import { news } from "@/lib/data";
 
 const press = news.filter((n) => n.kind === "press");
@@ -100,11 +100,8 @@ export function NewsroomView() {
             </p>
           ) : (
             list.map((n) => (
-              <a
+              <article
                 key={n.slug}
-                href={n.href}
-                target="_blank"
-                rel="noopener noreferrer"
                 className="grid gap-6 md:grid-cols-12 md:items-start md:gap-10"
               >
                 <div className="py-8 md:col-span-8">
@@ -113,7 +110,6 @@ export function NewsroomView() {
                   </span>
                   <h2 className="mt-3 flex items-center gap-3 text-[20px] font-semibold leading-snug text-ivory md:text-[22px]">
                     <span>{n.title}</span>
-                    <IconArrowUpRight className="h-6 w-6 shrink-0 text-ivory" />
                   </h2>
                   <p className="mt-2 text-[13px] text-stone">{n.date}</p>
                   <p className="mt-3 max-w-2xl whitespace-pre-line text-[14px] leading-6 text-stone">
@@ -121,17 +117,22 @@ export function NewsroomView() {
                   </p>
                 </div>
                 <div className="flex items-center justify-end py-3 md:col-span-4 md:py-4">
-                  <div className="relative aspect-[4/3] w-full max-w-[280px] overflow-hidden">
-                    <Image
-                      src={n.image}
-                      alt=""
-                      fill
-                      sizes="280px"
-                      className="object-cover"
-                    />
+                  <div className="news-badge relative aspect-[4/3] w-full max-w-[280px] overflow-hidden">
+                    <div className="galaxy-dust-far" aria-hidden />
+                    <div className="galaxy-dust" aria-hidden />
+                    <div className="news-badge-plate absolute inset-x-6 inset-y-6 z-10">
+                      <Image
+                        src={n.image}
+                        alt=""
+                        fill
+                        sizes="240px"
+                        className="object-contain p-4"
+                      />
+                    </div>
+                    <div className="light-sweep z-20" aria-hidden />
                   </div>
                 </div>
-              </a>
+              </article>
             ))
           )}
         </div>

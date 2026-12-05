@@ -36,7 +36,7 @@ export default function CareerPage() {
         kicker="Career"
         title="이제 시작하는 회사에"
         titleAccent="같이 이정표를 찍을 사람."
-        desc="설립 다음 해에 연구전담, 청년사관학교, 벤처 인증이 연달아 왔습니다. 다음 칸은 아직 비어 있습니다."
+        desc="설립 다음 해에 연구전담, 청년창업사관학교, 벤처 인증이 연달아 왔습니다. 다음 칸은 아직 비어 있습니다."
       />
 
       <section className="mx-auto max-w-[1320px] px-5 py-24 md:px-8">
