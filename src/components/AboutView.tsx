@@ -77,7 +77,7 @@ const history: readonly {
       { month: "08", text: "벤처기업 인증" },
       { month: "10", text: "조합원24 고도화 작업 완료" },
       { month: "11", text: "조합원24 애플리케이션 구글 플레이스토어 출시" },
-      { month: "12", text: "중진공 청년창업사관학교 우수한 성적으로 수료" },
+      { month: "12", text: "중진공 청년창업사관학교 수료" },
     ],
     tone: "peak",
   },
